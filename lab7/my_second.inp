@@ -1,0 +1,15 @@
+nulldata 200
+setobs 1 1 --time-series
+set seed 2027
+
+series e = normal()
+
+series y_ds = filter(e, 1, 1)
+
+series t = time
+series y_ts = 10 * e + 1 + 2 * t
+
+delete e
+
+corrgm y_ds 12
+corrgm y_ts 12
